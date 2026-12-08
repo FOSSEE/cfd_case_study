@@ -376,7 +376,20 @@ function cfd_case_study_proposal_form($form, &$form_state, $no_js_use = FALSE)
 		'#disabled' => TRUE,
 		'#date_label_position' => '',
 	);
-	$form['expected_date_of_completion'] = array(
+$form['expected_date_of_completion'] = array(
+		'#type' => 'date_popup',
+		'#title' => t('Expected Date of Completion'),
+		'#date_label_position' => '',
+		'#description' => '',
+		'#default_value' => '',
+		'#date_format' => 'd-M-Y',
+		//'#date_increment' => 0,
+		//'#minDate' => '+0',
+		'#date_year_range' => '0 : +1',
+		'#datepicker_options' => array('maxDate' => '', 'minDate' => 0),
+		'#required' => TRUE
+	);
+/*	$form['expected_date_of_completion'] = array(
 		'#type' => 'date_popup',
 		'#title' => t('Expected Date of Completion'),
 		'#date_label_position' => '',
@@ -387,7 +400,7 @@ function cfd_case_study_proposal_form($form, &$form_state, $no_js_use = FALSE)
 		//'#minDate' => '+0',
 		'#date_year_range' => '0 : +1',
 		'#required' => TRUE
-	);
+	); */
 	$form['term_condition'] = array(
 		'#type' => 'checkboxes',
 		'#title' => t('Terms And Conditions'),
