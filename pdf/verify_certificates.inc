@@ -60,27 +60,24 @@ function verify_certificates_form_submit($form, &$form_state)
 }
 function verify_qrcode_fromdb($qr_code)
 {
+	$page_content = "<b>Sorry ! The serial number you entered seems to be invalid. Please try again ! </b>";
 	$query = db_select('case_study_qr_code');
 	$query->fields('case_study_qr_code', array(
 		'proposal_id'
 	));
 	$query->condition('qr_code', $qr_code);
 	$result = $query->execute();
-	$proposal_id = $result->fetchObject()->proposal_id;
+	$proposal_id = $result->fetchField();
 	if ($proposal_id)
 	{
-		$query2 = db_query("SELECT * FROM {case_study_proposal} WHERE approval_status=3", array(
-		':uid' => $proposal_id
-		));
-		$data2 = $query2->fetchObject();
-		$query3 = db_query("SELECT * FROM case_study_proposal WHERE approval_status=3 AND id=:uid", array(
-		':uid' => $proposal_id
+		$query3 = db_query("SELECT * FROM {case_study_proposal} WHERE approval_status=3 AND id=:proposal_id", array(
+			':proposal_id' => $proposal_id
 	));
 	$data3 = $query3->fetchObject();
-		/*$query3 = db_query("SELECT * FROM {dwsim_flowsheet_proposal} WHERE approval_status=3 AND uid= :uid", array(
-		':uid' => $user->uid
-		));
-		$data3 = $query3->fetchObject();**/
+		if (!$data3)
+		{
+			return $page_content;
+		}
 		if($data3->project_guide_name) {
 		$page_content = "";
 		$page_content .= "<h4>Participation Details</h4><table><tr><td>Name</td>";
@@ -105,9 +102,5 @@ function verify_qrcode_fromdb($qr_code)
 		}
 
 	} //$proposal_id
-	else
-	{
-		$page_content = "<b>Sorry ! The serial number you entered seems to be invalid. Please try again ! <b>";
-	}
 	return $page_content;
 }
