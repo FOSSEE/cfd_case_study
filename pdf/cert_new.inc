@@ -90,7 +90,7 @@ function generate_pdf()
 		$pdf->Cell(320, 8, 'The work done is available at', '0', '1', 'C');
 		$pdf->Cell(320, 4, '', '0', '1', 'C');
 		$pdf->SetX(130);
-		$pdf->SetFont('Times', 'I', 'U');
+		$pdf->SetFont('Times', 'IU');
 		$pdf->SetTextColor(37, 22, 247);
 		$pdf->write(0, 'https://cfd.fossee.in/case-study-project', 'https://cfd.fossee.in/case-study-project');
 		$pdf->Ln(0);
